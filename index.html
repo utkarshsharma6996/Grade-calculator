@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+</head>
+<body>
+    <div class="container">
+        <form id="gradingForm">
+            <input type="number" id="marks" name="marks" placeholder="Enter marks" required>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </form>
+        <p id="grade"></p>
+    </div>
+
+    <script>
+        const gradingForm = document.getElementById('gradingForm');
+        const gradeLabel = document.getElementById('grade');
+
+        gradingForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const marks = parseInt(document.getElementById('marks').value);
+            let grade = '';
+
+            if (marks >= 0 && marks <= 40) {
+                grade = 'F';
+            } else if (marks >= 41 && marks <= 50) {
+                grade = 'E';
+            } else if (marks >= 51 && marks <= 60) {
+                grade = 'D';
+            } else if (marks >= 61 && marks <= 70) {
+                grade = 'C';
+            } else if (marks >= 71 && marks <= 80) {
+                grade = 'B';
+            } else if (marks >= 81 && marks <= 90) {
+                grade = 'A';
+            } else if (marks >= 91 && marks <= 100) {
+                grade = 'A+';
+            } else {
+                grade = 'Invalid marks!';
+            }
+
+            gradeLabel.textContent = "Your Grade" +grade;
+        });
+    </script>
+</body>
+</html>
